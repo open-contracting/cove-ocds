@@ -1,12 +1,16 @@
 name: Lint
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   lint:
     uses: open-contracting/.github/.github/workflows/lint.yml@main
     permissions:
       contents: write
     secrets:
-      personal-access-token: ${{ secrets.PAT }}
+      client-id: ${{ secrets.APP_CLIENT_ID }}
+      private-key: ${{ secrets.APP_PRIVATE_KEY }}
     with:
       # https://github.com/OpenDataServices/lib-cove-web/pull/153
       standard-maintenance-scripts-ignore: cove
